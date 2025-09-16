@@ -1,13 +1,145 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* reset-ish */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#9aa4b2;
+  --accent:#4fb3ff;
+  --glass: rgba(255,255,255,0.03);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* App shell */
+.app {
+  min-height: 100vh;
+  display:flex;
+  flex-direction:column;
+  background: linear-gradient(180deg, #061022 0%, #071623 100%);
+  color: #e6eef8;
+  padding: 16px;
+  gap: 16px;
+}
+
+.app-header {
+  display:flex;
+  gap:16px;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.app-header h1 {
+  font-size:1.5rem;
+  letter-spacing:1px;
+  color: var(--accent);
+}
+
+/* Main area */
+.app-main {
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+/* Card */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(7,10,18,0.6);
+}
+
+/* Search */
+.searchbar {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.search-input {
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.06);
+  background: transparent;
+  color: #e6eef8;
+  min-width:220px;
+}
+.search-input::placeholder { color: var(--muted); }
+.search-btn {
+  padding:10px 14px;
+  border-radius:10px;
+  background: linear-gradient(90deg, var(--accent), #2fb0ff);
+  border:none;
+  color:#012;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* Current weather */
+.current-weather {
+  display:flex;
+  gap:16px;
+  align-items:center;
+}
+.cw-left { width:120px; display:flex; align-items:center; justify-content:center; }
+.weather-icon { width:96px; height:96px; }
+.cw-right h2 { font-size:1.2rem; margin-bottom:8px; }
+.temp { font-size:2.2rem; font-weight:700; margin:6px 0; color:var(--accent);}
+.desc { color: var(--muted); text-transform: capitalize; }
+.meta { display:flex; gap:12px; color: var(--muted); margin-top:8px; }
+
+/* Forecast grid */
+.forecast-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin-top:12px;}
+.forecast-item { display:flex; flex-direction:column; align-items:center; padding:8px; border-radius:8px; background: rgba(255,255,255,0.02);}
+.f-date { font-size:0.95rem; margin-bottom:6px; color:var(--muted); }
+.f-icon { width:60px; height:60px; }
+.f-desc { font-size:0.9rem; text-transform:capitalize; color:var(--muted); }
+.f-temp { font-weight:700; margin-top:6px; }
+.f-range { font-size:0.85rem; color:var(--muted); margin-top:4px; }
+
+/* Loader */
+.loader-wrapper { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; }
+.loader {
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:5px solid rgba(255,255,255,0.06);
+  border-top-color: var(--accent);
+  animation: spin 1s linear infinite;
+  margin-bottom:8px;
+}
+.loader-text { color: var(--muted); }
+
+.logo-wrapper {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 0;
+}
+.app-logo {
+  width:500px;
+  max-width:50%;
+  height:auto;
+  border-radius:28px;
+  box-shadow: 0 8px 30px rgba(4,6,12,0.6);
+}
+
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error */
+.error-box { color: #ffd1d1; border: 1px solid rgba(255, 80, 80, 0.15); }
+
+/* Footer */
+.app-footer { text-align:center; color: var(--muted); font-size:0.85rem; margin-top:auto; padding:8px; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .cw-right .temp { font-size:1.6rem; }
+  .cw-left { width:80px; }
+  .search-input { min-width: 120px; }
 }
